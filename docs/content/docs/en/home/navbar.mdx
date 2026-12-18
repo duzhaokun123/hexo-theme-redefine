@@ -14,23 +14,25 @@ Whether to automatically hide the navigation bar when scrolling the page.
 
 ## Background Color
 
-Color gradient effect
+Color gradient effect.
+
+`navbar.color.left` and `navbar.color.right` accept Hex color values as well as CSS color values such as `var(...)` and `color-mix(...)`, so they can follow light and dark mode.
 
 ### Left Side
 
 **Configuration Option: `navbar.color.left`**
 
-|  Type  |         Note          |  Example  |
-| :----: | :-------------------: | :-------: |
-| String | Enter Hex color value | `#f78736` |
+|  Type  |                     Note                     |                                    Example                                    |
+| :----: | :------------------------------------------: | :---------------------------------------------------------------------------: |
+| String | Enter a Hex value or a CSS color expression  | `#f78736` or `color-mix(in srgb, var(--rd-background-100) 80%, transparent)` |
 
 ### Right Side
 
 **Configuration Option: `navbar.color.right`**
 
-|  Type  |         Note          |  Example  |
-| :----: | :-------------------: | :-------: |
-| String | Enter Hex color value | `#367df7` |
+|  Type  |                     Note                     |                                    Example                                    |
+| :----: | :------------------------------------------: | :---------------------------------------------------------------------------: |
+| String | Enter a Hex value or a CSS color expression  | `#367df7` or `color-mix(in srgb, var(--rd-background-100) 80%, transparent)` |
 
 ### Transparency
 
@@ -39,6 +41,8 @@ Color gradient effect
 |  Type  | Possible Values | Default Value |
 | :----: | :-------------: | :-----------: |
 | Number |     `10-99`     |     `35`      |
+
+This option only applies to Hex values in `navbar.color.left` and `navbar.color.right`; with `var(...)` or `color-mix(...)`, transparency is controlled by the expression itself.
 
 ## Link List
 

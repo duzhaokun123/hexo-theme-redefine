@@ -15,7 +15,7 @@ const safeLength = (value, fallback, unitless = false) => {
 
 const safeColor = (value, fallback) => {
   const text = String(value ?? "").trim();
-  const pattern = /^(?:#[\da-f]{3,8}|[a-z]+|(?:rgb|hsl|oklab|oklch|lab|lch|color)\([^;{}<>]+\))$/i;
+  const pattern = /^(?:#[\da-f]{3,8}|[a-z]+|(?:color-mix|rgb|hsl|oklab|oklch|lab|lch|color|var)\([^;{}<>]+\))$/i;
   return pattern.test(text) ? text : fallback;
 };
 
@@ -101,6 +101,15 @@ const withHexAlpha = (color, alpha, fallback) => {
   return `rgb(${channels.join(" ")} / ${opacity}%)`;
 };
 
+const resolveNavColor = (value, alpha, fallback) => {
+  const color = safeColor(value, "");
+  if (!color) return fallback;
+  if (color.startsWith("#")) {
+    return withHexAlpha(normalizeHex(color, ""), alpha, fallback);
+  }
+  return color;
+};
+
 const headings = (style = {}) => {
   const presets = {
     compact: ["2.4rem", "1.8rem", "1.5rem", "1.25rem", "1.05rem", "0.95rem"],
@@ -130,8 +139,8 @@ hexo.extend.helper.register("themeStyles", function () {
   const dark = {
     "--home-banner-text-color": safeColor(theme.home_banner?.text_color?.dark, "#d1d1b6"),
   };
-  const navLeft = safeColor(theme.navbar?.color?.left, "#f78736");
-  const navRight = safeColor(theme.navbar?.color?.right, "#367df7");
+  const navLeft = resolveNavColor(theme.navbar?.color?.left, theme.navbar?.color?.transparency, "rgb(247 135 54 / 20.8%)");
+  const navRight = resolveNavColor(theme.navbar?.color?.right, theme.navbar?.color?.transparency, "rgb(54 125 247 / 20.8%)");
   const layout = {
     "--primary-color": primary,
     "--rd-primary-text": primaryText(primary),
@@ -163,8 +172,8 @@ hexo.extend.helper.register("themeStyles", function () {
     "--home-title-size": safeLength(theme.home_banner?.text_style?.title_size, "2.8rem"),
     "--home-subtitle-size": safeLength(theme.home_banner?.text_style?.subtitle_size, "1.5rem"),
     "--home-line-height": safeLength(theme.home_banner?.text_style?.line_height, "1.2", true),
-    "--nav-color-1": withHexAlpha(navLeft, theme.navbar?.color?.transparency, "rgb(247 135 54 / 20.8%)"),
-    "--nav-color-2": withHexAlpha(navRight, theme.navbar?.color?.transparency, "rgb(54 125 247 / 20.8%)"),
+    "--nav-color-1": navLeft,
+    "--nav-color-2": navRight,
     ...headings(articleStyle),
   };
   return `<style id="redefine-theme-vars">:root{${declarations(layout)}}.light{${declarations(light)}}.dark{${declarations(dark)}}</style>`;

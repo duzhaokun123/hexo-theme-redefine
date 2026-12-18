@@ -136,6 +136,38 @@ test("themeStyles rejects unsafe configured values", () => {
   assert.doesNotMatch(output, /display:none|--rd-shadow:none/);
 });
 
+test("themeStyles emits CSS variable and color-mix navbar colors", () => {
+  const themeStyles = loadHelpers("scripts/helpers/style-helpers.js").get("themeStyles");
+  const theme = structuredClone(baseTheme);
+  theme.navbar.color = {
+    left: "color-mix(in srgb, var(--rd-background-100) 80%, transparent)",
+    right: "var(--rd-background-200)",
+  };
+
+  const output = themeStyles.call({ theme });
+
+  assert.match(
+    output,
+    /--nav-color-1:color-mix\(in srgb, var\(--rd-background-100\) 80%, transparent\)/,
+  );
+  assert.match(output, /--nav-color-2:var\(--rd-background-200\)/);
+});
+
+test("themeStyles rejects unsafe navbar color values", () => {
+  const themeStyles = loadHelpers("scripts/helpers/style-helpers.js").get("themeStyles");
+  const theme = structuredClone(baseTheme);
+  theme.navbar.color = {
+    left: "var(--rd-background-100);}body{display:none",
+    right: "color-mix(in srgb, red 80%, transparent)<script>",
+  };
+
+  const output = themeStyles.call({ theme });
+
+  assert.match(output, /--nav-color-1:rgb\(247 135 54 \/ 20\.8%\)/);
+  assert.match(output, /--nav-color-2:rgb\(54 125 247 \/ 20\.8%\)/);
+  assert.doesNotMatch(output, /display:none|<script>/);
+});
+
 test("createNewArchivePosts orders years, dates, and equal-date titles", () => {
   const createNewArchivePosts = loadHelpers("scripts/helpers/theme-helpers.js").get(
     "createNewArchivePosts",
