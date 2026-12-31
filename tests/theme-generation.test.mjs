@@ -280,6 +280,20 @@ test("theme build and generation configurations", async (t) => {
     assert.ok(!home.includes("esm.sh"));
   });
 
+  generateSite(path.join(ROOT, "tests", "fixtures", "comments-disabled-theme-config.yml"));
+
+  await t.test("disabled comments stay hidden on pages and archives", () => {
+    [
+      "showcase/index.html",
+      "2022/10/02/theme-demo/index.html",
+      "tags/test/index.html",
+      "categories/Demo/index.html",
+    ].forEach((route) => {
+      assert.ok(!readOutput(route).includes('id="comments"'), `${route} rendered comments`);
+    });
+    assert.ok(!readOutput().includes("/css/build/plugins/comments/"));
+  });
+
   buildDevelopmentJavaScript();
   generateSite(path.join(ROOT, "dev", "site", "_config.dev.yml"));
 

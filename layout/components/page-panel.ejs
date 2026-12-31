@@ -6,7 +6,7 @@
         <%- page.content %>
     </div>
 
-    <% if (page.comment === true || page.comments === true) { %>
+    <% if (theme.comment.enable === true && (page.comment === true || page.comments === true)) { %>
         <%- partial('components/comments/index') %>
     <% } %>
 </div>
