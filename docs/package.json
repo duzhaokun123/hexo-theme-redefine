@@ -55,6 +55,6 @@
     "tailwindcss": "^4.1.18",
     "typescript": "^5.9.3",
     "rclone.js": "0.6.6",
-    "wrangler": "4.170.0"
+    "wrangler": "4.177.0"
   }
 }
